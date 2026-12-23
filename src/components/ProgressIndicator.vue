@@ -23,29 +23,29 @@
   </UiModal>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useSimulationStore } from '/src/stores/simulation'
-import UiModal from '/src/components/UiModal.vue'
+import { useSimulationStore } from '@/stores/simulation'
+import UiModal from '@/components/UiModal.vue'
 
 const simulationStore = useSimulationStore()
 
-const props = defineProps({
-  allBandwidths: {
-    type: Array,
-    default: () => [],
+const props = withDefaults(
+  defineProps<{
+    allBandwidths?: number[]
+    bandwidthCount?: number
+    percentComplete?: number
+  }>(),
+  {
+    allBandwidths: () => [],
+    bandwidthCount: 0,
+    percentComplete: 0,
   },
-  bandwidthCount: {
-    type: Number,
-    default: 0,
-  },
-  percentComplete: {
-    type: Number,
-    default: 0,
-  },
-})
+)
 
-const emit = defineEmits(['cancel'])
+const emit = defineEmits<{
+  cancel: []
+}>()
 
 const canceled = ref(false)
 const confirmed = ref(false)
@@ -53,6 +53,7 @@ const confirmed = ref(false)
 const doCancel = () => {
   canceled.value = true
 }
+
 const doConfirm = () => {
   confirmed.value = true
   emit('cancel')

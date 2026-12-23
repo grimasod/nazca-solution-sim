@@ -10,7 +10,7 @@
         <li>100 = Scattered results. Only useful for testing.</li>
         <li>1,000 = The results start to cluster. Takes about 20 seconds.</li>
         <li>10,000 = Good for demonstration. Takes several minutes.</li>
-        <li>100,000 = Used for actual expirement. Takes time, 10s of minutes. Beware!</li>
+        <li>100,000 = Used for actual experiment. Takes time, 10s of minutes. Beware!</li>
       </ul>
     </template>
     <template #default>
@@ -32,18 +32,18 @@
   </SimSection>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
-import { useSimulationStore } from '/src/stores/simulation'
-import SimSection from '/src/components/SimSection.vue'
+import { useSimulationStore } from '@/stores/simulation'
+import SimSection from '@/components/SimSection.vue'
 
 const simulationStore = useSimulationStore()
 
 const runs = computed({
-  get() {
+  get(): number {
     return simulationStore.runs
   },
-  set(val) {
+  set(val: number) {
     simulationStore.setRuns(val)
   },
 })

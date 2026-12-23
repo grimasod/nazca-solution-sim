@@ -22,11 +22,13 @@
   </SimSection>
 </template>
 
-<script setup>
-import { useSimulationStore } from '/src/stores/simulation'
-import SimSection from '/src/components/SimSection.vue'
+<script setup lang="ts">
+import { useSimulationStore } from '@/stores/simulation'
+import SimSection from '@/components/SimSection.vue'
 
-const emit = defineEmits(['start'])
+const emit = defineEmits<{
+  start: []
+}>()
 
 const simulationStore = useSimulationStore()
 </script>

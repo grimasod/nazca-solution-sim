@@ -14,7 +14,7 @@
       <div class="flex lg:items-center lg:flex-col">
         <h6 class="uppercase w-32 lg:w-auto lg:pb-2">Sim Results</h6>
         <textarea
-          v-model="simHitTotalListText"
+          :value="simHitTotalListText"
           class="grow max-w-full h-32 border rounded-sm border-gray-200"
           readonly
         />
@@ -51,26 +51,20 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
-import { useNumberFormatters } from '/src/composables'
+import { useNumberFormatters } from '@/composables'
+import type { SimulationResult } from '@/types/simulation'
 
-const props = defineProps({
-  results: {
-    type: Object,
-    required: true,
-  },
-})
+const props = defineProps<{
+  results: SimulationResult
+}>()
 
 const { formatToPlaces4Max, formatToPlaces2Fixed, formatToPlaces10Max } = useNumberFormatters()
 
-const simHitTotalListText = computed(() =>
-  props.results ? props.results.simHitTotalList.join(', ') : '',
-)
+const simHitTotalListText = computed(() => props.results.simHitTotalList.join(', '))
 
-const sameOrAbove = computed(() =>
-  props.results
-    ? props.results.simHitTotalList.filter((res) => res >= props.results.nazcaHits).length
-    : '',
+const sameOrAbove = computed(
+  () => props.results.simHitTotalList.filter((res) => res >= props.results.nazcaHits).length,
 )
 </script>

@@ -4,7 +4,7 @@
     <template #notes>
       <p>
         Enter the Great Circle Width. A higher value will result in more locations getting crossed,
-        by both the Nazcal lines and the simultion lines.
+        by both the Nazca lines and the simulation lines.
       </p>
       <p>
         Multiple runs can be done by listing multiple bandwidths separated by a comma, like
@@ -29,18 +29,18 @@
   </SimSection>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
-import { useSimulationStore } from '/src/stores/simulation'
-import SimSection from '/src/components/SimSection.vue'
+import { useSimulationStore } from '@/stores/simulation'
+import SimSection from '@/components/SimSection.vue'
 
 const simulationStore = useSimulationStore()
 
 const bandwidth = computed({
-  get() {
+  get(): string {
     return simulationStore.bandwidth
   },
-  set(val) {
+  set(val: string) {
     simulationStore.setBandwidth(val)
   },
 })

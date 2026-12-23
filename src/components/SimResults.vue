@@ -6,10 +6,10 @@
         <ul>
           <li>
             <span class="uppercase font-bold">Nazca</span> The number of locations that the Nazca
-            lines transect at the specified Grat Circle Width
+            lines transect at the specified Great Circle Width
           </li>
           <li>
-            <span class="uppercase font-bold">Sim Results</span> The list of reults of the
+            <span class="uppercase font-bold">Sim Results</span> The list of results of the
             simulation, one for each run. These can be copied and pasted into a statistics
             calculator to verify the calculations.
           </li>
@@ -30,12 +30,11 @@
     <template #default>
       <div v-if="simulationStore.results.length > 0" class="flex w-full lg:justify-center">
         <ResultSet
-          v-for="(resultsSet, resultsSet_index) in simulationStore.results"
-          :key="resultsSet_index"
+          v-for="(resultsSet, resultsSetIndex) in simulationStore.results"
+          :key="resultsSetIndex"
           :results="resultsSet"
         />
       </div>
-      <a />
     </template>
   </SimSection>
   <SimSection>
@@ -56,7 +55,7 @@
         </ul>
         <p>
           Ideally a bell-shaped curve is displayed, indicating normal probability distribution,
-          which we are assuming in our probaility caclulations.
+          which we are assuming in our probability calculations.
         </p>
       </div>
     </template>
@@ -72,19 +71,25 @@
   </SimSection>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, watch } from 'vue'
-import ResultSet from '/src/components/ResultSet.vue'
+import ResultSet from '@/components/ResultSet.vue'
 import { GChart } from 'vue-google-charts'
-import { useSimulationStore } from '/src/stores/simulation'
-import SimSection from '/src/components/SimSection.vue'
+import { useSimulationStore } from '@/stores/simulation'
+import SimSection from '@/components/SimSection.vue'
+
+interface GoogleVisualizationApi {
+  visualization: {
+    arrayToDataTable: (data: (string | number)[][]) => unknown
+  }
+}
 
 const simulationStore = useSimulationStore()
 
-const resultsOutputRef = ref(null)
+const resultsOutputRef = ref<HTMLDivElement | null>(null)
+const chartDataRaw = ref<(string | number)[][] | null>(null)
+const chartDataFormatted = ref<unknown>(null)
 
-const chartDataRaw = ref(null)
-const chartDataFormatted = ref(null)
 const chartOptions = {
   title: 'Frequency of result',
   legend: { position: 'none' },
@@ -95,8 +100,11 @@ const chartOptions = {
     maxNumBuckets: 500,
   },
 }
-const onChartReady = (_chart, google) => {
-  chartDataFormatted.value = google.visualization.arrayToDataTable(chartDataRaw.value)
+
+const onChartReady = (_chart: unknown, google: GoogleVisualizationApi) => {
+  if (chartDataRaw.value) {
+    chartDataFormatted.value = google.visualization.arrayToDataTable(chartDataRaw.value)
+  }
 }
 
 watch(
@@ -104,17 +112,19 @@ watch(
   () => {
     if (simulationStore.isRunning) {
       chartDataRaw.value = null
+      chartDataFormatted.value = null
     } else {
       if (simulationStore.results.length > 0) {
-        resultsOutputRef.value.scrollIntoView({ behavior: 'smooth' })
+        resultsOutputRef.value?.scrollIntoView({ behavior: 'smooth' })
       }
-      chartDataRaw.value =
-        simulationStore.results.length === 1
-          ? simulationStore.results[0].simHitTotalList.reduce(
-              (prev, cur, i) => [...prev, [`run-${i + 1}`, cur]],
-              [['Run', 'Result']],
-            )
-          : null
+      const singleResult =
+        simulationStore.results.length === 1 ? simulationStore.results[0] : undefined
+      chartDataRaw.value = singleResult
+        ? [
+            ['Run', 'Result'],
+            ...singleResult.simHitTotalList.map((cur, i): [string, number] => [`run-${i + 1}`, cur]),
+          ]
+        : null
     }
   },
 )

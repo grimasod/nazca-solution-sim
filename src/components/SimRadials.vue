@@ -4,8 +4,8 @@
     <template #notes>
       <div class="flex lg:justify-end">
         <button
-          @click="uiStore.setView('radials')"
           class="inline-flex text-sky-800 underline decoration-sky-300 hover:decoration-sky-800"
+          @click="uiStore.setView('radials')"
         >
           View Radials
         </button>
@@ -25,10 +25,10 @@
   </SimSection>
 </template>
 
-<script setup>
-import { useUiStore } from '/src/stores/ui'
-import SimSection from '/src/components/SimSection.vue'
-import { useRadialCentersStore } from '/src/stores/radial-centers'
+<script setup lang="ts">
+import { useUiStore } from '@/stores/ui'
+import SimSection from '@/components/SimSection.vue'
+import { useRadialCentersStore } from '@/stores/radial-centers'
 
 const uiStore = useUiStore()
 const radialCentersStore = useRadialCentersStore()

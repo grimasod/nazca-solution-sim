@@ -32,36 +32,20 @@
         ({{ locationStore.getSelectedLocations.length }} locations)
       </span>
     </button>
-    <!-- <button
-        class="px-4 py-2 text-red-600 lg:rounded-r lg:min-w-64"
-        :class="{ 'border-red-600 bg-red-600 text-white': simulationStore.selectionIsCustom }"
-        @click="setIsCustom(true)"
-      >
-        Custom
-      </button> -->
   </div>
 </template>
 
-<script setup>
-import { useSimulationStore } from '/src/stores/simulation'
-import { useLocationStore } from '/src/stores/locations'
+<script setup lang="ts">
+import { useSimulationStore } from '@/stores/simulation'
+import { useLocationStore } from '@/stores/locations'
+import type { LocationType } from '@/types/simulation'
 
 const simulationStore = useSimulationStore()
 const locationStore = useLocationStore()
 
-const setActiveTargets = (type) => {
-  if (
-    ['site', 'impact-crater', 'volcano'].includes(type) &&
-    type !== simulationStore.selectionType
-  ) {
-    // console.log('setActiveTargets', type)
+const setActiveTargets = (type: LocationType) => {
+  if (type !== simulationStore.selectionType) {
     simulationStore.setSelectionType(type)
-    // simulationStore.setSelectionIsCustom(false)
   }
 }
-
-// const setIsCustom = (val) => {
-//   simulationStore.setSelectionType(null)
-//   simulationStore.setSelectionIsCustom(val)
-// }
 </script>

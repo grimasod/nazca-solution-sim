@@ -10,14 +10,11 @@
           <div class="px-4 py-3 text-sm text-sky-800">
             Click on the buttons below to select whether you want the radial centers to be:
             <ul class="mt-4">
-              <li>Genertated randomly for each run of the simultion, as used in our experiment.</li>
-              <!-- <li>
-                Genertated randomly once and use for all simulation runs
-              </li> -->
+              <li>Generated randomly for each run of the simulation, as used in our experiment.</li>
               <li>
                 Fixed, the same locations as the Nazca map Radial Centers. Note that this is not
                 part of the experiment, which requires random locations as well as random angles for
-                the radials. This option is only provided to satisify curiosity.
+                the radials. This option is only provided to satisfy curiosity.
               </li>
             </ul>
           </div>
@@ -30,7 +27,6 @@
           >
             Random Radial Centers (used in official experiment)
           </button>
-          <!-- <button @click="setRadialsIsRandom('once')" class="" :class="{ '': !isOnce }">One time random Radial Centers</button> -->
           <button
             class="rounded-b px-4 py-2"
             :class="{ 'border-sky-600 bg-sky-600 text-white': !isRandom }"
@@ -90,17 +86,18 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
-import { useSimulationStore } from '/src/stores/simulation'
-import { useRadialCentersStore } from '/src/stores/radial-centers'
+import { useSimulationStore } from '@/stores/simulation'
+import { useRadialCentersStore } from '@/stores/radial-centers'
+import type { RadialMode } from '@/types/simulation'
 
 const simulationStore = useSimulationStore()
 const isRandom = computed(() => simulationStore.radialsIsRandom === 'random')
 
 const radialCentersStore = useRadialCentersStore()
 
-const setRadialsIsRandom = (type) => {
+const setRadialsIsRandom = (type: RadialMode) => {
   simulationStore.setRadialsIsRandom(type)
 }
 </script>

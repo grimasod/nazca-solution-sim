@@ -1,7 +1,6 @@
 <template>
   <div class="flex flex-col items-start">
     <div class="w-full max-w-full">
-      <!-- <button @click="getTargetList" class="button is-danger">Reload Data</button> -->
       <div v-if="locationStore.getSelectedLocations.length" class="max-w-full text-xs lg:text-sm">
         <table class="w-full">
           <thead>
@@ -24,6 +23,7 @@
                       : `https://www.google.com/maps/search/?api=1&query=${target.location.latitude}%2C${target.location.longitude}`
                   "
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="text-sky-900 underline"
                 >
                   {{ target.location.latitude }}, {{ target.location.longitude }}
@@ -46,8 +46,8 @@
   </div>
 </template>
 
-<script setup>
-import { useLocationStore } from '/src/stores/locations'
+<script setup lang="ts">
+import { useLocationStore } from '@/stores/locations'
 
 const locationStore = useLocationStore()
 </script>
