@@ -84,7 +84,7 @@ export function useFetchGoogleSheets() {
       const response = await fetch(url)
 
       if (!response.ok) {
-        throw new Error(`Failed to fetch data: ${response.statusText}`)
+        throw new Error(`Failed to fetch data (${response.status}): ${response.statusText}`)
       }
 
       const result = (await response.json()) as GoogleSheetsResponse
